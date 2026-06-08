@@ -18,6 +18,14 @@ app.use((req, res, next) => {
 });
 
 // Endpoints
+app.get("/", (req, res) => {
+  res.json({ message: "🚀 Bondly Connect Backend is running!" });
+});
+
+app.get("/api", (req, res) => {
+  res.json({ message: "Welcome to Bondly Connect API", version: "1.0.0" });
+});
+
 app.get("/api/currentUser", (req, res) => {
   res.json(db.getData().currentUser);
 });
