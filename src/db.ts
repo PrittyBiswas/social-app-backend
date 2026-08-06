@@ -18,6 +18,7 @@ export interface Post {
   imageUrl?: string;
   avatarUrl?: string;
   likedBy?: string[]; // track usernames who liked this post to enable toggle
+  reactions?: Record<string, string>; // map of username -> emoji reaction
 }
 
 export interface User {
@@ -411,6 +412,7 @@ class Database {
       hasImage: false,
       avatarUrl: avatarUrl,
       likedBy: [],
+      reactions: {},
     };
     
     // Add to posts
@@ -424,7 +426,7 @@ class Database {
     return newPost;
   }
 
-  public toggleLikePost(postId: string, username: string): Post | null {
+  public toggleLikePost(postId: string, username: string, emoji?: string): Post | null {
     const post = this.data.posts.find((p) => p.id === postId);
     if (!post) return null;
 
@@ -432,14 +434,37 @@ class Database {
       post.likedBy = [];
     }
 
-    const hasLiked = post.likedBy.includes(username);
-    if (hasLiked) {
-      post.likedBy = post.likedBy.filter((u) => u !== username);
-      post.likes = Math.max(0, post.likes - 1);
-    } else {
-      post.likedBy.push(username);
-      post.likes += 1;
+    if (!post.reactions) {
+      post.reactions = {};
+      // Sync initial reactions from existing likedBy to avoid losing them
+      post.likedBy.forEach((u) => {
+        post.reactions![u] = "👍";
+      });
     }
+
+    const currentReaction = post.reactions[username];
+
+    if (emoji) {
+      if (currentReaction === emoji) {
+        // Toggle off if clicking the same emoji
+        delete post.reactions[username];
+      } else {
+        // Set new reaction
+        post.reactions[username] = emoji;
+      }
+    } else {
+      if (currentReaction) {
+        // Toggle off
+        delete post.reactions[username];
+      } else {
+        // Default like
+        post.reactions[username] = "👍";
+      }
+    }
+
+    // Update likedBy list and likes count to keep in sync
+    post.likedBy = Object.keys(post.reactions);
+    post.likes = post.likedBy.length;
 
     this.save();
     return post;

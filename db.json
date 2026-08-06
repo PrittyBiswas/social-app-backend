@@ -8,7 +8,7 @@
     "joined": "March 2026",
     "followers": 842,
     "following": 356,
-    "posts": 48,
+    "posts": 50,
     "avatar": "https://i.pravatar.cc/150?img=12",
     "cover": "https://picsum.photos/seed/cover-you/1200/400"
   },
@@ -46,19 +46,50 @@
   ],
   "posts": [
     {
+      "id": "1786003316135",
+      "author": "Your Profile",
+      "handle": "@you",
+      "username": "you",
+      "time": "Just now",
+      "content": "Writing some comments on a new post!",
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "hasImage": false,
+      "avatarUrl": "https://i.pravatar.cc/150?img=12",
+      "likedBy": [],
+      "reactions": {}
+    },
+    {
+      "id": "1786002270001",
+      "author": "Your Profile",
+      "handle": "@you",
+      "username": "you",
+      "time": "Just now",
+      "content": "Hello, this is a test post from Antigravity AI!",
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "hasImage": false,
+      "avatarUrl": "https://i.pravatar.cc/150?img=12",
+      "likedBy": [],
+      "reactions": {}
+    },
+    {
       "id": "1",
       "author": "Sarah Chen",
       "handle": "@sarahc",
       "username": "sarahc",
       "time": "2h ago",
       "content": "Just launched my photography page on Bondly Connect! 📸 Excited to share moments and connect with creative people here.",
-      "likes": 128,
+      "likes": 0,
       "comments": 24,
       "shares": 8,
       "hasImage": true,
       "imageUrl": "https://picsum.photos/seed/post-photo/800/600",
       "avatarUrl": "https://i.pravatar.cc/150?img=5",
-      "likedBy": []
+      "likedBy": [],
+      "reactions": {}
     },
     {
       "id": "2",
@@ -421,7 +452,7 @@
       "joined": "March 2026",
       "followers": 842,
       "following": 356,
-      "posts": 48,
+      "posts": 50,
       "avatar": "https://i.pravatar.cc/150?img=12",
       "cover": "https://picsum.photos/seed/cover-you/1200/400"
     },

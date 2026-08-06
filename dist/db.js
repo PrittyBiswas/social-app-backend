@@ -257,6 +257,7 @@ class Database {
             hasImage: false,
             avatarUrl: avatarUrl,
             likedBy: [],
+            reactions: {},
         };
         // Add to posts
         this.data.posts.unshift(newPost);
@@ -266,22 +267,44 @@ class Database {
         this.save();
         return newPost;
     }
-    toggleLikePost(postId, username) {
+    toggleLikePost(postId, username, emoji) {
         const post = this.data.posts.find((p) => p.id === postId);
         if (!post)
             return null;
         if (!post.likedBy) {
             post.likedBy = [];
         }
-        const hasLiked = post.likedBy.includes(username);
-        if (hasLiked) {
-            post.likedBy = post.likedBy.filter((u) => u !== username);
-            post.likes = Math.max(0, post.likes - 1);
+        if (!post.reactions) {
+            post.reactions = {};
+            // Sync initial reactions from existing likedBy to avoid losing them
+            post.likedBy.forEach((u) => {
+                post.reactions[u] = "👍";
+            });
+        }
+        const currentReaction = post.reactions[username];
+        if (emoji) {
+            if (currentReaction === emoji) {
+                // Toggle off if clicking the same emoji
+                delete post.reactions[username];
+            }
+            else {
+                // Set new reaction
+                post.reactions[username] = emoji;
+            }
         }
         else {
-            post.likedBy.push(username);
-            post.likes += 1;
+            if (currentReaction) {
+                // Toggle off
+                delete post.reactions[username];
+            }
+            else {
+                // Default like
+                post.reactions[username] = "👍";
+            }
         }
+        // Update likedBy list and likes count to keep in sync
+        post.likedBy = Object.keys(post.reactions);
+        post.likes = post.likedBy.length;
         this.save();
         return post;
     }

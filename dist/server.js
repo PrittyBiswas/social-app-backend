@@ -13,6 +13,12 @@ app.use((req, res, next) => {
     next();
 });
 // Endpoints
+app.get("/", (req, res) => {
+    res.json({ message: "🚀 Bondly Connect Backend is running!" });
+});
+app.get("/api", (req, res) => {
+    res.json({ message: "Welcome to Bondly Connect API", version: "1.0.0" });
+});
 app.get("/api/currentUser", (req, res) => {
     res.json(db.getData().currentUser);
 });
@@ -30,12 +36,12 @@ app.post("/api/posts", (req, res) => {
 });
 app.post("/api/posts/:id/like", (req, res) => {
     const { id } = req.params;
-    const { username } = req.body;
+    const { username, reaction } = req.body;
     if (!username) {
         res.status(400).json({ error: "Username is required to like/unlike a post" });
         return;
     }
-    const updatedPost = db.toggleLikePost(id, username);
+    const updatedPost = db.toggleLikePost(id, username, reaction);
     if (!updatedPost) {
         res.status(404).json({ error: "Post not found" });
         return;
